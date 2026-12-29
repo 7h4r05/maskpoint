@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "maskpoint"
+dynamic = ["version"]
+description = "PII redaction for LangGraph checkpoints and streams"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+keywords = ["langgraph", "langchain", "pii", "redaction", "guardrails", "checkpoint", "streaming", "gdpr", "pesel"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+dependencies = ["langgraph>=1.1,<2", "regex>=2024.5.15"]
+
+[project.urls]
+Repository = "https://github.com/7h4r05/maskpoint"
+Issues = "https://github.com/7h4r05/maskpoint/issues"
+Changelog = "https://github.com/7h4r05/maskpoint/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "aiosqlite",
+    "hypothesis",
+    "langgraph-checkpoint-postgres",
+    "langgraph-checkpoint-sqlite",
+    "psycopg[binary]",
+    "pytest",
+    "pytest-asyncio",
+    "ruff",
+]
+
+[tool.hatch.version]
+path = "src/maskpoint/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
