@@ -83,7 +83,9 @@ MASKPOINT_POSTGRES_URI=postgresql://postgres:postgres@localhost:5432/postgres py
 - Support Python 3.11+ and LangGraph 1.1 and later 1.x. Check both ends before raising a limit.
 - Docs, code and comments are in English. Update `README.md` (including Limits) and
   `CHANGELOG.md` when behaviour changes.
-- The version is in `src/maskpoint/__init__.py` only.
+- The version is in `src/maskpoint/__init__.py` only. A new version on `main` is published to PyPI
+  automatically, so change it only when the user asks for a release. See "Releasing" in
+  `CONTRIBUTING.md`.
 
 ## Claude Code setup
 

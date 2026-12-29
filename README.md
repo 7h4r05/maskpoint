@@ -12,7 +12,15 @@ final answer is then clean, but the raw value has already been:
 maskpoint masks data where it leaves the run: when the checkpointer writes it and when
 the stream emits it.
 
-`python examples/leak_demo.py` (no API key needed) prints:
+[`examples/leak_demo.py`](https://github.com/7h4r05/maskpoint/blob/main/examples/leak_demo.py)
+shows both. It needs no API key, only one more package:
+
+```bash
+pip install maskpoint langgraph-checkpoint-sqlite
+python examples/leak_demo.py
+```
+
+It prints:
 
 ```text
 Guard nodes
@@ -96,8 +104,8 @@ graph = protect(graph, [Pesel(), Email(), case_id])
 `max_length` is the longest text the pattern can match. A value that is longer than this
 can leak when it is split between tokens.
 
-Missing a format that others need too? [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add
-a detector in a pull request.
+Missing a format that others need too? [CONTRIBUTING.md](https://github.com/7h4r05/maskpoint/blob/main/CONTRIBUTING.md) explains how
+to add a detector in a pull request.
 
 ## Testing your graph
 

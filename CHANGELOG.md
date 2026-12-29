@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-29)
 
 - `protect()` masks checkpoints, results and streams of a compiled graph.
 - `redact_checkpointer()` masks only what a checkpointer writes.

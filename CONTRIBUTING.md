@@ -90,5 +90,20 @@ random streaming test.
 
 ### 5. Document it
 
-Add a row to the detector table in `README.md` and a line to `CHANGELOG.md`. In the pull
-request, link the official description of the format.
+Add a row to the detector table in `README.md` and a line to `CHANGELOG.md`, under
+`## Unreleased` at the top (add the heading if it is missing). In the pull request, link the
+official description of the format.
+
+## Releasing
+
+For maintainers. A merge to `main` with a new version publishes it to PyPI at once, and a
+published version can never be replaced.
+
+1. In a pull request, change `__version__` in `src/maskpoint/__init__.py` and rename
+   `## Unreleased` in `CHANGELOG.md` to `## <version> (YYYY-MM-DD)`. A test checks that they
+   match.
+2. Merge it. Once the tests pass, `.github/workflows/ci.yml` publishes the package, then creates
+   the `v<version>` tag and a GitHub release with the notes from the changelog.
+
+A merge that leaves the version alone publishes nothing. If a release job fails, use
+**Re-run failed jobs**, not a full re-run: PyPI rejects files it already has.

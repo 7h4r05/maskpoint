@@ -37,3 +37,74 @@ jobs:
       - run: ruff format --check .
       - run: pytest
       - run: python examples/leak_demo.py
+
+  # Releases: a push to main whose version has no tag yet goes to PyPI. See CONTRIBUTING.md.
+  build:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      new: ${{ steps.version.outputs.new }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - id: version
+        name: Is this a new version?
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' src/maskpoint/__init__.py)
+          [ -n "$version" ] || { echo "::error::No version found"; exit 1; }
+          tag=$(git ls-remote --tags origin "refs/tags/v$version")
+          [ -z "$tag" ] && new=true || new=false
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+          echo "Version $version, new: $new" >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.version.outputs.new == 'true'
+        run: |
+          pip install build twine
+          python -m build
+          twine check --strict dist/*
+      - if: steps.version.outputs.new == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: needs.build.outputs.new == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/maskpoint/${{ needs.build.outputs.version }}/
+    permissions:
+      id-token: write   # Trusted Publishing: no token is stored anywhere
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  release:
+    needs: [build, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # creates the tag
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          awk -v h="## $VERSION " 'index($0, h) == 1 {on = 1; next} /^## / {on = 0} on' \
+            CHANGELOG.md > notes.md
+          gh release create "v$VERSION" dist/* --target "$GITHUB_SHA" \
+            --title "$VERSION" --notes-file notes.md
