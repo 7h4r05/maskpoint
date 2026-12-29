@@ -5,7 +5,7 @@ from maskpoint.detectors import Detector, default_detectors
 from maskpoint.graph import ProtectedGraph, protect
 from maskpoint.redactor import MaskpointWarning, Redactor, StreamRedactor
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = [
     "Detector",
     "MaskpointWarning",

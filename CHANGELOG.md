@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (2026-12-29)
+
+- README: links that work on PyPI, and the package needed to run the demo.
+- New versions are published to PyPI from GitHub Actions. The library itself is unchanged.
+
 ## 0.1.0 (2026-12-29)
 
 - `protect()` masks checkpoints, results and streams of a compiled graph.
